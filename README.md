@@ -82,8 +82,8 @@ A biblioteca da faculdade controlava os empréstimos em fichas de papel e não c
 ### Passo a passo
 
 ```bash
-git clone https://github.com/ArthurRibeiroHenrique/teste-tecnico-biblioteca.git
-cd teste-tecnico-biblioteca
+git clone https://github.com/ArthurRibeiroHenrique/teste-tecnico-exlibris.git
+cd teste-tecnico-exlibris
 
 # (opcional) personalizar portas e senhas; sem o .env, os valores padrão são usados
 cp .env.example .env
