@@ -1,0 +1,4 @@
+# Força LF nos arquivos de texto (evita problemas em containers Linux quando clonado no Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary

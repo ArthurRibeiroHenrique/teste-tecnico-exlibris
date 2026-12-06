@@ -1,0 +1,20 @@
+# Dependências e builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Variáveis de ambiente reais (somente o .env.example é versionado)
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
