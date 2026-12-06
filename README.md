@@ -321,7 +321,7 @@ Pontos de modelagem:
 
 | Tarefa | Branch / PR | Responsável | Revisor |
 |---|---|---|---|
-| Estrutura do backend, banco, migrations e seed | `feature/backend-base-banco` | Arthur | João Vitor |
+| Estrutura do backend, banco, migrations e seed | `feature/backend-base-banco` | Arthur | Luiz Fernando |
 | API: autenticação, acervo, exemplares e leitores | `feature/api-auth-acervo` | Arthur | Luiz Fernando |
 | API: empréstimos, devoluções, multas, relatórios e diferenciais | `feature/api-emprestimos` | Arthur | Luiz Fernando |
 | Testes automatizados e CI | `feature/testes-backend` | Arthur | João Vitor |
