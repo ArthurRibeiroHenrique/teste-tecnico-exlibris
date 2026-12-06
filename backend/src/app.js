@@ -34,6 +34,11 @@ function createApp() {
   app.use('/api/auth', require('./routes/auth').router);
   app.use('/api/books', require('./routes/books').router);
   app.use('/api/copies', require('./routes/copies').router);
+  app.use('/api/readers', require('./routes/readers').router);
+  app.use('/api/loans', require('./routes/loans').router);
+  app.use('/api/reports', require('./routes/reports').router);
+  app.use('/api/reservations', require('./routes/reservations').router);
+  app.use('/api/isbn', require('./routes/isbn').router);
 
   app.use((req, _res, next) => next(notFound(`Rota não encontrada: ${req.method} ${req.path}`, 'ROUTE_NOT_FOUND')));
   app.use(errorHandler);
