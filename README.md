@@ -8,7 +8,7 @@ Teste técnico Full Stack com Docker. **Proposta 6: Biblioteca (empréstimos e d
 
 ## 👥 Grupo
 
-**Nome do grupo:** _[PREENCHER]_
+**Nome do grupo:** Ex Libris
 
 | Integrante | GitHub | Papel principal |
 |---|---|---|
