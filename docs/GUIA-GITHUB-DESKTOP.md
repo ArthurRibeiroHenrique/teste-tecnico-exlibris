@@ -71,7 +71,24 @@ Guia rápido para quem vai contribuir com o projeto **Ex Libris** sem usar a lin
 3. Clique em **Review changes**, escreva um comentário geral (o que você conferiu ou testou), marque **Approve** e clique em **Submit review**.
 4. **Não clique em "Merge".** Quem faz o merge é o Arthur, na ordem certa dos PRs.
 
-## 7. Se algo der errado
+## 7. Quando várias pessoas abrem PR ao mesmo tempo
+
+Pode acontecer de vários colegas trabalharem ao mesmo tempo. O repositório está protegido para isso:
+
+- A `main` **só aceita código por PR aprovado** por outra pessoa. Ninguém consegue enviar direto para ela.
+- **Os PRs são mergeados um de cada vez**, pelo Arthur.
+- Se dois PRs mexerem nas mesmas linhas, o GitHub **bloqueia o merge** e avisa que há conflito.
+- **Comentário de revisão sem resolver** também bloqueia o merge.
+
+**O que fazer quando outro PR foi mergeado antes do seu:**
+
+1. Na página do seu PR, se aparecer o botão **Update branch**, clique nele. Ele traz para o seu PR o que entrou antes.
+2. No GitHub Desktop, clique em **Fetch origin** e depois em **Pull origin**, e rode os testes de novo (`docker compose exec backend npm test`).
+3. Se aparecer **"This branch has conflicts"**, não tente resolver sozinho no site: avise o Arthur.
+
+> Para diminuir conflitos, mexa **só nos arquivos da sua Issue**.
+
+## 8. Se algo der errado
 
 Fique tranquilo: **nada se perde**. O Git guarda todo o histórico, e o grupo mantém cópias de segurança.
 
