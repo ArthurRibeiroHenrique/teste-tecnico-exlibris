@@ -330,4 +330,4 @@ Pontos de modelagem:
 | README e documentação | `docs/readme` | Arthur | Murilo |
 | _[PREENCHER: tarefas assumidas por cada integrante nas Issues]_ | | | |
 
-Fluxo de trabalho: veja [CONTRIBUTING.md](CONTRIBUTING.md). Resumindo, não há commit direto na `main`: cada tarefa vira uma branch e um PR com pelo menos uma revisão. As tarefas ficam nas Issues do repositório.
+Fluxo de trabalho: veja [CONTRIBUTING.md](CONTRIBUTING.md). Quem prefere não usar o terminal pode seguir o [guia do GitHub Desktop](docs/GUIA-GITHUB-DESKTOP.md). Resumindo, não há commit direto na `main`: cada tarefa vira uma branch e um PR com pelo menos uma revisão. As tarefas ficam nas Issues do repositório.
