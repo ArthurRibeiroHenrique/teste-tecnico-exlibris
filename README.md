@@ -14,8 +14,8 @@ Teste técnico Full Stack com Docker. **Proposta 6: Biblioteca (empréstimos e d
 |---|---|---|
 | Arthur Ribeiro Henrique | [@ArthurRibeiroHenrique](https://github.com/ArthurRibeiroHenrique) | DevOps (Docker e compose) e Backend/API |
 | Luiz Fernando Kérico | [@fernandokerico](https://github.com/fernandokerico) | Backend: regras de empréstimo e testes |
-| Murilo Granemann Bonin | _[PREENCHER usuário]_ | Frontend |
-| João Vitor Alves | _[PREENCHER usuário]_ | Banco de dados, modelagem e documentação |
+| Murilo Granemann Bonin | [@murilobonin](https://github.com/murilobonin) | Frontend |
+| João Vitor Alves | [@joao9174](https://github.com/joao9174) | Banco de dados, modelagem e documentação |
 
 O papel indica quem **lidera** cada parte. Todos programam, abrem PRs e revisam o código dos colegas.
 
@@ -328,6 +328,8 @@ Pontos de modelagem:
 | Frontend (todas as telas) | `feature/frontend` | Arthur | Murilo |
 | Docker: Dockerfiles, compose, `.env.example` | `feature/docker-ambiente` | Arthur | Luiz Fernando |
 | README e documentação | `docs/readme` | Arthur | Murilo |
-| _[PREENCHER: tarefas assumidas por cada integrante nas Issues]_ | | | |
+| Índices de busca no acervo (`pg_trgm`), Issue #10 | `feat/indices-busca-pg-trgm` / PR #18 | João Vitor | Arthur |
+| Tela de edição de leitor, Issue #9 | `feature/editar-leitor` | Murilo | Arthur |
+| Testes extras de reservas e exemplares, Issue #8 | `feature/testes-reservas-exemplares` | Luiz Fernando | Arthur |
 
 Fluxo de trabalho: veja [CONTRIBUTING.md](CONTRIBUTING.md). Quem prefere não usar o terminal pode seguir o [guia do GitHub Desktop](docs/GUIA-GITHUB-DESKTOP.md). Resumindo, não há commit direto na `main`: cada tarefa vira uma branch e um PR com pelo menos uma revisão. As tarefas ficam nas Issues do repositório.
