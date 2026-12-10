@@ -1,15 +1,43 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { formatMoney } from '../format';
 import LoansTable from '../components/LoansTable';
-import { Alert, Badge, Loading, useApi } from '../components/ui';
+import { Alert, Badge, Feedback, Field, Loading, fieldError, useAction, useApi } from '../components/ui';
 
 export default function ReaderDetailPage() {
   const { id } = useParams();
-  const { data: reader, error, loading } = useApi(() => api.reader(id), [id]);
+  const { data: reader, error, loading, setData } = useApi(() => api.reader(id), [id]);
+  const [form, setForm] = useState(null); // null = fora do modo de edição
+  const action = useAction();
 
   if (loading) return <Loading />;
   if (error) return <Alert message={error.message} />;
+
+  function startEdit() {
+    action.setFeedback(null);
+    setForm({ name: reader.name, email: reader.email, registration: reader.registration || '' });
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    const updated = await action.run(
+      () => api.updateReader(id, form),
+      (r) => `Dados de ${r.name} atualizados.`
+    );
+    if (updated) {
+      // O PUT devolve só os dados cadastrais; mantém estatísticas e histórico já carregados.
+      setData({ ...reader, ...updated });
+      setForm(null);
+    }
+  }
+
+  const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+  const err = action.feedback?.error;
+  // 409 não vem com "details"; mostra no campo certo pelo código. No PUT, matrícula repetida
+  // cai na constraint UNIQUE do banco e chega como DUPLICATE.
+  const conflictError = (field, codes) =>
+    fieldError(err, field) || (codes.includes(err?.code) ? err.message : undefined);
 
   return (
     <>
@@ -24,12 +52,48 @@ export default function ReaderDetailPage() {
             {reader.registration ? ` · Matrícula ${reader.registration}` : ''}
           </p>
         </div>
-        {reader.canBorrow && (
-          <Link className="btn btn-primary" to="/emprestimos?novo=1">
-            + Registrar empréstimo
-          </Link>
-        )}
+        <div className="actions">
+          {!form && (
+            <button className="btn" onClick={startEdit}>
+              Editar
+            </button>
+          )}
+          {reader.canBorrow && (
+            <Link className="btn btn-primary" to="/emprestimos?novo=1">
+              + Registrar empréstimo
+            </Link>
+          )}
+        </div>
       </div>
+
+      <Feedback feedback={action.feedback} onClose={() => action.setFeedback(null)} />
+
+      {form && (
+        <form className="card form" onSubmit={submit} noValidate>
+          <h2>Editar leitor</h2>
+          <div className="row">
+            <Field label="Nome *" error={fieldError(err, 'name')}>
+              <input value={form.name} onChange={set('name')} />
+            </Field>
+            <Field label="Matrícula" error={conflictError('registration', ['REGISTRATION_IN_USE', 'DUPLICATE'])}>
+              <input value={form.registration} onChange={set('registration')} />
+            </Field>
+          </div>
+          <div className="row">
+            <Field label="E-mail *" error={conflictError('email', ['EMAIL_IN_USE'])}>
+              <input type="email" value={form.email} onChange={set('email')} />
+            </Field>
+          </div>
+          <div className="actions">
+            <button className="btn btn-primary" disabled={action.busy}>
+              Salvar
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      )}
 
       <div className="stats">
         <div className="stat">
