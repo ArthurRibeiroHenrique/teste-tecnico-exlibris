@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend (testes)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: biblioteca
+          POSTGRES_USER: biblioteca
+          POSTGRES_PASSWORD: biblioteca
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U biblioteca"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgres://biblioteca:biblioteca@localhost:5432/biblioteca
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  frontend:
+    name: Frontend (build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  docker:
+    name: Docker (compose sobe e responde)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sobe o ambiente
+        run: docker compose up --build -d --wait
+      - name: Verifica API e frontend
+        run: |
+          curl -fsS http://localhost:8080/api/health
+          curl -fsS http://localhost:3000/ | grep -q '<div id="root">'
+          curl -fsS -X POST http://localhost:3000/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"bibliotecaria@biblioteca.com","password":"biblio123"}' | grep -q token
+      - name: Testes dentro do container
+        run: docker compose exec -T backend npm test
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs
