@@ -25,8 +25,12 @@ export function Alert({ type = 'error', message, details, onClose }) {
   );
 }
 
-export function Badge({ tone = 'muted', children }) {
-  return <span className={`badge badge-${tone}`}>{children}</span>;
+export function Badge({ tone = 'muted', children, ...props }) {
+  return (
+    <span className={`badge badge-${tone}`} {...props}>
+      {children}
+    </span>
+  );
 }
 
 export function Loading({ text = 'Carregando...' }) {

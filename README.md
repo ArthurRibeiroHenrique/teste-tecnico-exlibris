@@ -136,7 +136,7 @@ As datas do seed são calculadas a partir do **dia em que o banco é criado**, e
 
 ## 🧪 Testes
 
-São **37 testes automatizados** no backend:
+São **49 testes automatizados** no backend:
 
 | Arquivo | Tipo | O que cobre |
 |---|---|---|
@@ -144,6 +144,7 @@ São **37 testes automatizados** no backend:
 | `tests/unit/isbn.test.js` | Unitário | Validação de ISBN-10 e ISBN-13 |
 | `tests/api/validation.test.js` | HTTP (sem banco) | `401`, `403`, `400` de validação, JSON inválido, `404` |
 | `tests/integration/loans.integration.test.js` | Integração (PostgreSQL) | Fluxo real: empréstimo, `409`, `422`, multa e quitação, renovações, fila de reserva |
+| `tests/integration/reservations-copies.integration.test.js` | Integração (PostgreSQL) | Fila de reservas (`422`, `409`, `403`, cancelamento) e regras de exemplar (código repetido, exemplar emprestado, exclusão), Issue #8 |
 
 **Com o ambiente no ar (recomendado):**
 
@@ -314,6 +315,7 @@ Pontos de modelagem:
 - O status "atrasado" é calculado (`due_date < hoje`), então não fica desatualizado.
 - A multa é guardada em **centavos (inteiro)**.
 - As migrations ficam em [`backend/src/db/migrations`](backend/src/db/migrations) e são aplicadas uma única vez cada (tabela `schema_migrations`).
+- **Índices de busca (`pg_trgm`):** a migration `003_indices_busca.sql` habilita a extensão `pg_trgm` e cria índices GIN trigram (`gin_trgm_ops`) em `books.title` e `books.authors` (`idx_books_title_trgm` e `idx_books_authors_trgm`), o que acelera a busca parcial com `ILIKE` no acervo (Issue #10, João Vitor).
 
 ---
 
@@ -321,15 +323,15 @@ Pontos de modelagem:
 
 | Tarefa | Branch / PR | Responsável | Revisor |
 |---|---|---|---|
-| Estrutura do backend, banco, migrations e seed | `feature/backend-base-banco` | Arthur | Luiz Fernando |
-| API: autenticação, acervo, exemplares e leitores | `feature/api-auth-acervo` | Arthur | Luiz Fernando |
-| API: empréstimos, devoluções, multas, relatórios e diferenciais | `feature/api-emprestimos` | Arthur | Luiz Fernando |
-| Testes automatizados e CI | `feature/testes-backend` | Arthur | João Vitor |
-| Frontend (todas as telas) | `feature/frontend` | Arthur | Murilo |
-| Docker: Dockerfiles, compose, `.env.example` | `feature/docker-ambiente` | Arthur | Luiz Fernando |
-| README e documentação | `docs/readme` | Arthur | Murilo |
+| Estrutura do backend, banco, migrations e seed | `feature/backend-base-banco` / PR #11 | Arthur | Luiz Fernando |
+| API: autenticação, acervo, exemplares e leitores | `feature/api-auth-acervo` / PR #12 | Arthur | Luiz Fernando |
+| API: empréstimos, devoluções, multas, relatórios e diferenciais | `feature/api-emprestimos` / PR #13 | Arthur | Luiz Fernando |
+| Testes automatizados e CI | `feature/testes-backend` / PR #14 | Arthur | João Vitor |
+| Frontend (todas as telas) | `feature/frontend` / PR #15 | Arthur | Murilo |
+| Docker: Dockerfiles, compose, `.env.example` | `feature/docker-ambiente` / PR #16 | Arthur | Luiz Fernando |
+| README e documentação | `docs/readme` / PR #17 | Arthur | Murilo |
 | Índices de busca no acervo (`pg_trgm`), Issue #10 | `feat/indices-busca-pg-trgm` / PR #18 | João Vitor | Arthur |
-| Tela de edição de leitor, Issue #9 | `feature/editar-leitor` | Murilo | Arthur |
-| Testes extras de reservas e exemplares, Issue #8 | `feature/testes-reservas-exemplares` | Luiz Fernando | Arthur |
+| Tela de edição de leitor, Issue #9 | `feature/editar-leitor` / PR #20 | Murilo | Arthur |
+| Testes extras de reservas e exemplares, Issue #8 | `fernandokerico-patch-1` / PR #19 | Luiz Fernando | Arthur |
 
 Fluxo de trabalho: veja [CONTRIBUTING.md](CONTRIBUTING.md). Quem prefere não usar o terminal pode seguir o [guia do GitHub Desktop](docs/GUIA-GITHUB-DESKTOP.md). Resumindo, não há commit direto na `main`: cada tarefa vira uma branch e um PR com pelo menos uma revisão. As tarefas ficam nas Issues do repositório.
