@@ -77,6 +77,7 @@ export const api = {
   readers: (params) => request('GET', `/readers${qs(params)}`),
   reader: (id) => request('GET', `/readers/${id}`),
   createReader: (data) => request('POST', '/readers', data),
+  updateReader: (id, data) => request('PUT', `/readers/${id}`, data),
 
   loans: (params) => request('GET', `/loans${qs(params)}`),
   myLoans: () => request('GET', '/loans/me'),
